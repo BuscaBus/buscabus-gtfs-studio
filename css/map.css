@@ -1,0 +1,1839 @@
+
+/*
+==========================================================
+BUSCABUS GTFS STUDIO
+MAPAS E FERRAMENTAS GEOGRÁFICAS
+==========================================================
+*/
+
+
+/*
+==========================================================
+VARIÁVEIS ESPECÍFICAS DOS MAPAS
+==========================================================
+*/
+
+:root {
+
+    --map-background: #e2e8f0;
+
+    --map-route-outbound: #2563eb;
+    --map-route-inbound: #dc2626;
+
+    --map-stop-color: #142b45;
+
+    --map-selected-color: #d97706;
+
+    --map-start-color: #16a34a;
+    --map-end-color: #dc2626;
+
+    --map-control-size: 32px;
+
+    --map-min-height: 300px;
+
+}
+
+
+/*
+==========================================================
+MAPA PRINCIPAL DO DASHBOARD
+==========================================================
+*/
+
+.main-map {
+
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: var(--map-min-height);
+
+    background: var(--map-background);
+
+    isolation: isolate;
+
+}
+
+
+/*
+==========================================================
+CONTAINER GERAL DOS MAPAS
+==========================================================
+*/
+
+.map-container {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: var(--map-min-height);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--map-background);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+}
+
+
+/*
+==========================================================
+ÁREA DE EXIBIÇÃO DO MAPA
+==========================================================
+*/
+
+.map-view {
+
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: var(--map-min-height);
+
+    background: var(--map-background);
+
+    isolation: isolate;
+
+}
+
+
+/*
+==========================================================
+MAPAS DENTRO DE MODAIS
+==========================================================
+*/
+
+.modal-map {
+
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-height: var(--map-min-height);
+
+    background: var(--map-background);
+
+    isolation: isolate;
+
+}
+
+
+/*
+==========================================================
+EDITOR GEOGRÁFICO
+==========================================================
+*/
+
+.map-editor {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    gap: var(--spacing-md);
+
+}
+
+
+/*
+==========================================================
+LAYOUT DO EDITOR COM PAINEL LATERAL
+==========================================================
+*/
+
+.map-editor-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        280px minmax(0, 1fr);
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    gap: var(--spacing-md);
+
+}
+
+
+/*
+==========================================================
+PAINEL LATERAL DO EDITOR
+==========================================================
+*/
+
+.map-editor-sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: var(--spacing-md);
+
+    gap: var(--spacing-md);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+}
+
+
+/*
+==========================================================
+SEÇÕES DO PAINEL LATERAL
+==========================================================
+*/
+
+.map-sidebar-section {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--spacing-sm);
+
+    padding-bottom: var(--spacing-md);
+
+    border-bottom:
+        1px solid var(--color-border-light);
+
+}
+
+
+.map-sidebar-section:last-child {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+}
+
+
+.map-sidebar-title {
+
+    font-size: var(--font-size-sm);
+
+    font-weight: 600;
+
+    color: var(--color-text);
+
+}
+
+
+/*
+==========================================================
+BARRA DE FERRAMENTAS DO MAPA
+==========================================================
+*/
+
+.map-toolbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    flex-shrink: 0;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: var(--spacing-md);
+
+    gap: var(--spacing-sm);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+}
+
+
+.map-toolbar-left,
+.map-toolbar-right {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    min-width: 0;
+
+    gap: var(--spacing-sm);
+
+}
+
+
+/*
+==========================================================
+SELETOR DE LINHAS E TRAÇADOS
+==========================================================
+*/
+
+.map-route-select {
+
+    display: flex;
+    align-items: center;
+
+    flex: 1 1 220px;
+
+    min-width: 0;
+
+    gap: var(--spacing-sm);
+
+}
+
+
+.map-route-select select {
+
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+/*
+==========================================================
+GRUPO DE SELEÇÃO DOS SENTIDOS
+==========================================================
+*/
+
+.map-direction-group {
+
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+    overflow: hidden;
+
+}
+
+
+/*
+==========================================================
+BOTÕES DOS SENTIDOS
+==========================================================
+*/
+
+.map-direction-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 64px;
+    min-height: 34px;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    gap: var(--spacing-xs);
+
+    border: none;
+
+    border-right:
+        1px solid var(--color-border);
+
+    background: transparent;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast);
+
+}
+
+
+.map-direction-btn:last-child {
+
+    border-right: none;
+
+}
+
+
+.map-direction-btn:not(:disabled):hover {
+
+    background: var(--color-surface-hover);
+
+    color: var(--color-text);
+
+}
+
+
+.map-direction-btn.active,
+.map-direction-btn[aria-pressed="true"] {
+
+    background: var(--color-secondary);
+
+    color: var(--color-text-light);
+
+}
+
+
+.map-direction-btn.active:not(:disabled):hover,
+.map-direction-btn[aria-pressed="true"]:not(:disabled):hover {
+
+    background: var(--color-primary-hover);
+
+    color: var(--color-text-light);
+
+}
+
+
+.map-direction-btn:focus-visible {
+
+    outline-offset: -3px;
+
+}
+
+
+.map-direction-btn .lucide {
+
+    width: 14px;
+    height: 14px;
+
+}
+
+
+/*
+==========================================================
+BOTÕES DE CONTROLE DAS CAMADAS
+==========================================================
+*/
+
+.map-layer-options {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-sm);
+
+}
+
+
+.map-layer-option {
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--spacing-sm);
+
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text);
+
+    cursor: pointer;
+
+}
+
+
+.map-layer-option input {
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    margin: 0;
+
+    accent-color: var(--color-accent);
+
+    cursor: pointer;
+
+}
+
+
+/*
+==========================================================
+LEGENDA DO MAPA
+==========================================================
+*/
+
+.map-legend {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 130px;
+    max-width: 240px;
+
+    padding: var(--spacing-md);
+
+    gap: var(--spacing-sm);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+/*
+==========================================================
+LEGENDA SOBREPOSTA AO MAPA
+==========================================================
+*/
+
+.map-legend-overlay {
+
+    position: absolute;
+
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+
+    z-index: 800;
+
+}
+
+
+/*
+==========================================================
+TÍTULO DA LEGENDA
+==========================================================
+*/
+
+.map-legend-title {
+
+    padding-bottom: var(--spacing-xs);
+
+    border-bottom:
+        1px solid var(--color-border-light);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: 600;
+
+    color: var(--color-text);
+
+}
+
+
+/*
+==========================================================
+ITENS DA LEGENDA
+==========================================================
+*/
+
+.map-legend-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--spacing-sm);
+
+    font-size: var(--font-size-xs);
+
+    color: var(--color-text-secondary);
+
+}
+
+
+/*
+==========================================================
+AMOSTRAS DE TRAÇADOS
+==========================================================
+*/
+
+.legend-line {
+
+    display: inline-block;
+
+    width: 26px;
+    height: 4px;
+
+    flex-shrink: 0;
+
+    border-radius: 4px;
+
+    background: var(--color-secondary);
+
+}
+
+
+.legend-line.outbound {
+
+    background: var(--map-route-outbound);
+
+}
+
+
+.legend-line.inbound {
+
+    background: var(--map-route-inbound);
+
+}
+
+
+.legend-line.selected {
+
+    background: var(--map-selected-color);
+
+}
+
+
+.legend-line.dashed {
+
+    height: 0;
+
+    border-top: 3px dashed currentColor;
+
+    border-radius: 0;
+
+    background: transparent;
+
+}
+
+
+/*
+==========================================================
+AMOSTRAS DE PARADAS
+==========================================================
+*/
+
+.legend-stop {
+
+    display: inline-block;
+
+    width: 12px;
+    height: 12px;
+
+    flex-shrink: 0;
+
+    border: 2px solid var(--map-stop-color);
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+}
+
+
+.legend-stop.start {
+
+    border-color: var(--map-start-color);
+
+    background: var(--map-start-color);
+
+}
+
+
+.legend-stop.end {
+
+    border-color: var(--map-end-color);
+
+    background: var(--map-end-color);
+
+}
+
+
+/*
+==========================================================
+PADRÃO VISUAL DO LEAFLET
+==========================================================
+*/
+
+.leaflet-container {
+
+    font-family: var(--font-family);
+
+    font-size: var(--font-size-sm);
+
+    background: var(--map-background);
+
+}
+
+
+/*
+==========================================================
+PRESERVAR DIMENSÕES DAS IMAGENS DO LEAFLET
+==========================================================
+*/
+
+.leaflet-container img {
+
+    max-width: none;
+
+}
+
+
+/*
+==========================================================
+CONTROLES PADRÃO DO LEAFLET
+==========================================================
+*/
+
+.leaflet-container .leaflet-bar {
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-md);
+
+    overflow: hidden;
+
+}
+
+
+.leaflet-container .leaflet-bar a {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--map-control-size);
+    height: var(--map-control-size);
+
+    line-height: var(--map-control-size);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    text-decoration: none;
+
+}
+
+
+.leaflet-container .leaflet-bar a:hover {
+
+    background: var(--color-surface-hover);
+
+    color: var(--color-accent);
+
+}
+
+
+.leaflet-container .leaflet-bar a.leaflet-disabled {
+
+    background: #f1f5f9;
+
+    color: var(--color-text-muted);
+
+    cursor: not-allowed;
+
+}
+
+
+/*
+==========================================================
+CONTROLE DE CAMADAS DO LEAFLET
+==========================================================
+*/
+
+.leaflet-container .leaflet-control-layers {
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+.leaflet-container .leaflet-control-layers-expanded {
+
+    padding: var(--spacing-md);
+
+    color: var(--color-text);
+
+}
+
+
+.leaflet-container .leaflet-control-layers label {
+
+    margin-bottom: var(--spacing-xs);
+
+    font-size: var(--font-size-sm);
+
+    cursor: pointer;
+
+}
+
+
+.leaflet-container .leaflet-control-layers input {
+
+    accent-color: var(--color-accent);
+
+}
+
+
+/*
+==========================================================
+ATRIBUIÇÃO DO MAPA
+==========================================================
+*/
+
+.leaflet-container .leaflet-control-attribution {
+
+    padding: 2px 5px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+
+}
+
+
+.leaflet-container .leaflet-control-attribution a {
+
+    color: #0369a1;
+
+}
+
+
+/*
+==========================================================
+ESCALA DO MAPA
+==========================================================
+*/
+
+.leaflet-container .leaflet-control-scale-line {
+
+    border-color: var(--color-text-secondary);
+
+    background: rgba(255, 255, 255, 0.85);
+
+    color: var(--color-text);
+
+    font-size: 10px;
+
+}
+
+
+/*
+==========================================================
+POPUPS DO LEAFLET
+==========================================================
+*/
+
+.leaflet-container .leaflet-popup-content-wrapper {
+
+    padding: 0;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+
+.leaflet-container .leaflet-popup-content {
+
+    min-width: 180px;
+
+    margin: var(--spacing-lg);
+
+    font-family: var(--font-family);
+
+    font-size: var(--font-size-sm);
+
+    line-height: 1.5;
+
+}
+
+
+.leaflet-container .leaflet-popup-tip {
+
+    background: var(--color-surface);
+
+}
+
+
+.leaflet-container .leaflet-popup-close-button {
+
+    color: var(--color-text-secondary);
+
+}
+
+
+.leaflet-container .leaflet-popup-close-button:hover {
+
+    color: var(--color-danger);
+
+}
+
+
+/*
+==========================================================
+CONTEÚDO DOS POPUPS
+==========================================================
+*/
+
+.map-popup {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--spacing-sm);
+
+}
+
+
+.map-popup-title {
+
+    padding-bottom: var(--spacing-sm);
+
+    border-bottom:
+        1px solid var(--color-border-light);
+
+    font-size: var(--font-size-base);
+
+    font-weight: 600;
+
+    color: var(--color-primary);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.map-popup-row {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--spacing-sm);
+
+    font-size: var(--font-size-xs);
+
+}
+
+
+.map-popup-label {
+
+    flex-shrink: 0;
+
+    font-weight: 600;
+
+    color: var(--color-text-secondary);
+
+}
+
+
+.map-popup-value {
+
+    min-width: 0;
+
+    color: var(--color-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.map-popup-actions {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: var(--spacing-xs);
+
+    padding-top: var(--spacing-sm);
+
+    border-top:
+        1px solid var(--color-border-light);
+
+}
+
+
+/*
+==========================================================
+TOOLTIPS DO LEAFLET
+==========================================================
+*/
+
+.leaflet-container .leaflet-tooltip {
+
+    padding:
+        var(--spacing-xs)
+        var(--spacing-sm);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-sm);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    font-family: var(--font-family);
+
+    font-size: var(--font-size-xs);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+
+/*
+==========================================================
+MARCADOR PERSONALIZADO DE PARADA
+==========================================================
+*/
+
+.stop-marker {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid var(--map-stop-color);
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.25);
+
+}
+
+
+/*
+==========================================================
+PARADA SELECIONADA
+==========================================================
+*/
+
+.stop-marker.selected {
+
+    border-color: var(--map-selected-color);
+
+    background: #fef3c7;
+
+    box-shadow:
+        0 0 0 4px rgba(217, 119, 6, 0.20);
+
+}
+
+
+/*
+==========================================================
+PARADA INICIAL
+==========================================================
+*/
+
+.stop-marker.start {
+
+    border-color: #ffffff;
+
+    background: var(--map-start-color);
+
+}
+
+
+/*
+==========================================================
+PARADA FINAL
+==========================================================
+*/
+
+.stop-marker.end {
+
+    border-color: #ffffff;
+
+    background: var(--map-end-color);
+
+}
+
+
+/*
+==========================================================
+PARADA COM ADVERTÊNCIA
+==========================================================
+*/
+
+.stop-marker.warning {
+
+    border-color: var(--color-warning);
+
+    background: #fef3c7;
+
+}
+
+
+/*
+==========================================================
+MARCADOR DE SEQUÊNCIA DAS PARADAS
+==========================================================
+*/
+
+.stop-sequence-marker {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    border: 2px solid #ffffff;
+
+    border-radius: 50%;
+
+    background: var(--map-stop-color);
+
+    color: #ffffff;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.30);
+
+}
+
+
+/*
+==========================================================
+RÓTULO DO CÓDIGO DA LINHA
+==========================================================
+*/
+
+.map-route-label {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 3px 7px;
+
+    border: 1px solid #ffffff;
+
+    border-radius: var(--radius-sm);
+
+    background: var(--color-secondary);
+
+    color: #ffffff;
+
+    font-size: var(--font-size-xs);
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+
+/*
+==========================================================
+CONTROLE PERSONALIZADO DO MAPA
+==========================================================
+*/
+
+.map-control-group {
+
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-md);
+
+    overflow: hidden;
+
+}
+
+
+.map-control-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--map-control-size);
+    height: var(--map-control-size);
+
+    padding: 0;
+
+    border: none;
+
+    border-bottom:
+        1px solid var(--color-border);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    cursor: pointer;
+
+}
+
+
+.map-control-btn:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.map-control-btn:not(:disabled):hover {
+
+    background: var(--color-surface-hover);
+
+    color: var(--color-accent);
+
+}
+
+
+.map-control-btn.active,
+.map-control-btn[aria-pressed="true"] {
+
+    background: var(--color-accent);
+
+    color: #ffffff;
+
+}
+
+
+.map-control-btn:focus-visible {
+
+    outline-offset: -3px;
+
+}
+
+
+.map-control-btn .lucide {
+
+    width: 17px;
+    height: 17px;
+
+}
+
+
+/*
+==========================================================
+INDICADOR DO MODO DE EDIÇÃO
+==========================================================
+*/
+
+.map-editing-banner {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    padding: var(--spacing-sm);
+
+    gap: var(--spacing-sm);
+
+    border: 1px solid #fde68a;
+
+    border-radius: var(--radius-md);
+
+    background: #fffbeb;
+
+    color: #92400e;
+
+    font-size: var(--font-size-sm);
+
+    font-weight: 600;
+
+}
+
+
+.map-editing-banner .lucide {
+
+    width: 16px;
+    height: 16px;
+
+}
+
+
+/*
+==========================================================
+BARRA DE STATUS DO MAPA
+==========================================================
+*/
+
+.map-statusbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    flex-shrink: 0;
+
+    min-height: 34px;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    gap: var(--spacing-sm);
+
+    border-top:
+        1px solid var(--color-border);
+
+    background: var(--color-surface);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-xs);
+
+}
+
+
+.map-statusbar-left,
+.map-statusbar-right {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: var(--spacing-md);
+
+}
+
+
+/*
+==========================================================
+INDICADOR DE SITUAÇÃO DO MAPA
+==========================================================
+*/
+
+.map-status-indicator {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--spacing-xs);
+
+}
+
+
+.map-status-dot {
+
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--color-success);
+
+}
+
+
+.map-status-indicator.editing .map-status-dot {
+
+    background: var(--color-warning);
+
+}
+
+
+.map-status-indicator.error .map-status-dot {
+
+    background: var(--color-danger);
+
+}
+
+
+/*
+==========================================================
+COORDENADAS E INFORMAÇÕES GEOGRÁFICAS
+==========================================================
+*/
+
+.map-coordinates {
+
+    font-size: var(--font-size-xs);
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--color-text-secondary);
+
+    white-space: nowrap;
+
+}
+
+
+/*
+==========================================================
+INFORMAÇÕES DO TRAÇADO
+==========================================================
+*/
+
+.map-info-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--spacing-sm);
+
+}
+
+
+.map-info-item {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: var(--spacing-sm);
+
+    gap: var(--spacing-xs);
+
+    border: 1px solid var(--color-border-light);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface-hover);
+
+}
+
+
+.map-info-item span {
+
+    font-size: var(--font-size-xs);
+
+    color: var(--color-text-secondary);
+
+}
+
+
+.map-info-item strong {
+
+    font-size: var(--font-size-md);
+
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--color-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/*
+==========================================================
+MAPA EM PROCESSAMENTO
+==========================================================
+*/
+
+.map-loading {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+
+    inset: 0;
+
+    padding: var(--spacing-lg);
+
+    gap: var(--spacing-md);
+
+    background: rgba(255, 255, 255, 0.88);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+
+    text-align: center;
+
+    z-index: 900;
+
+}
+
+
+.map-loading-spinner {
+
+    width: 36px;
+    height: 36px;
+
+    border: 4px solid var(--color-border);
+
+    border-top-color: var(--color-accent);
+
+    border-radius: 50%;
+
+    animation: map-spin 0.8s linear infinite;
+
+}
+
+
+@keyframes map-spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/*
+==========================================================
+MAPA SEM REGISTROS
+==========================================================
+*/
+
+.map-empty {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 250px;
+
+    padding: var(--spacing-xl);
+
+    gap: var(--spacing-md);
+
+    color: var(--color-text-secondary);
+
+    text-align: center;
+
+}
+
+
+.map-empty > .lucide {
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--color-text-muted);
+
+}
+
+
+/*
+==========================================================
+MAPA PRINCIPAL EM TELA AMPLIADA
+==========================================================
+*/
+
+.map-panel.is-expanded {
+
+    position: fixed;
+
+    inset:
+        calc(var(--header-height) + 8px)
+        8px
+        calc(var(--footer-height) + 8px)
+        8px;
+
+    width: auto;
+    height: auto;
+
+    min-height: 0;
+
+    z-index: 1500;
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+
+.map-panel.is-expanded .main-map {
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+}
+
+
+/*
+==========================================================
+PREPARAÇÃO PARA O LEAFLET-GEOMAN
+==========================================================
+*/
+
+.leaflet-container .leaflet-pm-toolbar {
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+.leaflet-container .leaflet-pm-toolbar .button-container {
+
+    background: var(--color-surface);
+
+}
+
+
+.leaflet-container .leaflet-pm-toolbar .button-container:hover {
+
+    background: var(--color-surface-hover);
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - NOTEBOOKS
+==========================================================
+*/
+
+@media (max-width: 1024px) {
+
+    .map-editor-layout {
+
+        grid-template-columns:
+            240px minmax(0, 1fr);
+
+    }
+
+
+    .map-toolbar {
+
+        padding: var(--spacing-sm);
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - TABLETS
+==========================================================
+*/
+
+@media (max-width: 768px) {
+
+    .map-editor-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+
+    .map-editor-sidebar {
+
+        max-height: 240px;
+
+    }
+
+
+    .map-toolbar-left,
+    .map-toolbar-right {
+
+        width: 100%;
+
+    }
+
+
+    .map-route-select {
+
+        width: 100%;
+
+    }
+
+
+    .map-legend {
+
+        min-width: 110px;
+
+        padding: var(--spacing-sm);
+
+    }
+
+
+    .map-legend-overlay {
+
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+
+    }
+
+
+    .map-statusbar {
+
+        justify-content: center;
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - CELULARES
+==========================================================
+*/
+
+@media (max-width: 480px) {
+
+    :root {
+
+        --map-min-height: 260px;
+
+    }
+
+
+    .map-direction-group {
+
+        width: 100%;
+
+    }
+
+
+    .map-direction-btn {
+
+        flex: 1;
+
+        min-width: 0;
+
+        padding: var(--spacing-sm);
+
+    }
+
+
+    .map-toolbar-right > .btn {
+
+        flex: 1;
+
+    }
+
+
+    .map-statusbar-left,
+    .map-statusbar-right {
+
+        justify-content: center;
+
+        width: 100%;
+
+    }
+
+
+    .map-legend {
+
+        max-width: 150px;
+
+    }
+
+
+    .map-panel.is-expanded {
+
+        inset:
+            var(--header-height)
+            0
+            var(--footer-height)
+            0;
+
+        border-radius: 0;
+
+    }
+
+}

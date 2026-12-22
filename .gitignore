@@ -1,0 +1,111 @@
+
+# ==========================================================
+# BUSCABUS GTFS STUDIO
+# Arquivos e pastas ignorados pelo Git
+# ==========================================================
+
+
+# ==========================================================
+# CONFIGURACOES PRIVADAS E CREDENCIAIS
+# ==========================================================
+
+.env
+.env.*
+!.env.example
+
+credentials.json
+client_secret*.json
+service-account*.json
+secrets.json
+token.json
+tokens.json
+
+config.local.js
+config.private.js
+
+
+# ==========================================================
+# DADOS GTFS LOCAIS
+# ==========================================================
+
+/data/
+/gtfs/
+/imports/
+/exports/
+/backups/
+/temp/
+/cache/
+
+*.zip
+*.csv
+*.xlsx
+*.xls
+*.gtfs
+
+agency.txt
+routes.txt
+stops.txt
+trips.txt
+shapes.txt
+stop_times.txt
+calendar.txt
+calendar_dates.txt
+fare_attributes.txt
+fare_rules.txt
+fare_products.txt
+fare_media.txt
+fare_leg_rules.txt
+fare_transfer_rules.txt
+frequencies.txt
+transfers.txt
+pathways.txt
+levels.txt
+feed_info.txt
+attributions.txt
+
+
+# ==========================================================
+# GOOGLE APPS SCRIPT
+# ==========================================================
+
+.clasp.json
+.clasprc.json
+
+
+# ==========================================================
+# DEPENDENCIAS E BIBLIOTECAS DE DESENVOLVIMENTO
+# ==========================================================
+
+node_modules/
+dist/
+build/
+coverage/
+
+
+# ==========================================================
+# CONFIGURACOES LOCAIS DOS EDITORES
+# ==========================================================
+
+.vscode/
+.idea/
+.history/
+
+
+# ==========================================================
+# ARQUIVOS TEMPORARIOS E LOGS
+# ==========================================================
+
+*.log
+*.tmp
+*.bak
+*.swp
+*.temp
+
+
+# ==========================================================
+# ARQUIVOS DO SISTEMA OPERACIONAL
+# ==========================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

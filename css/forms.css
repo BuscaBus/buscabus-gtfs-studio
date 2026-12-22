@@ -1,0 +1,1252 @@
+
+/*
+==========================================================
+BUSCABUS GTFS STUDIO
+FORMULÁRIOS, CAMPOS, FILTROS E BOTÕES
+==========================================================
+*/
+
+
+/*
+==========================================================
+ESTRUTURA DOS FORMULÁRIOS
+==========================================================
+*/
+
+.form {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+
+    gap: var(--spacing-lg);
+
+}
+
+
+/*
+==========================================================
+GRUPOS DE CAMPOS
+==========================================================
+*/
+
+.form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--spacing-xs);
+
+}
+
+
+/*
+==========================================================
+ORGANIZAÇÃO DOS CAMPOS EM COLUNAS
+==========================================================
+*/
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--spacing-lg);
+
+}
+
+
+.form-grid-3 {
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+}
+
+
+.form-grid-4 {
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+}
+
+
+.form-group-full {
+
+    grid-column: 1 / -1;
+
+}
+
+
+/*
+==========================================================
+RÓTULOS DOS CAMPOS
+==========================================================
+*/
+
+.form-label,
+.form-group > label {
+
+    display: block;
+
+    font-size: var(--font-size-sm);
+
+    font-weight: 600;
+
+    color: var(--color-text);
+
+}
+
+
+.required {
+
+    color: var(--color-danger);
+
+    margin-left: 2px;
+
+}
+
+
+/*
+==========================================================
+CAMPOS DE FORMULÁRIO
+==========================================================
+*/
+
+.form-control,
+.form-select,
+.form-group input:not([type="checkbox"]):not([type="radio"]),
+.form-group select,
+.form-group textarea {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: var(--input-height);
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    font-size: var(--font-size-base);
+
+    line-height: 1.4;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+
+}
+
+
+/*
+==========================================================
+TEXTOS INDICATIVOS DOS CAMPOS
+==========================================================
+*/
+
+.form-control::placeholder,
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: var(--color-text-muted);
+
+    opacity: 1;
+
+}
+
+
+/*
+==========================================================
+EFEITO AO PASSAR O MOUSE
+==========================================================
+*/
+
+.form-control:not(:disabled):hover,
+.form-select:not(:disabled):hover,
+.form-group input:not(:disabled):hover,
+.form-group select:not(:disabled):hover,
+.form-group textarea:not(:disabled):hover {
+
+    border-color: #b8c4d1;
+
+}
+
+
+/*
+==========================================================
+CAMPO SELECIONADO
+==========================================================
+*/
+
+.form-control:focus,
+.form-select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    outline: none;
+
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12);
+
+}
+
+
+/*
+==========================================================
+CAMPOS DESABILITADOS E SOMENTE LEITURA
+==========================================================
+*/
+
+.form-control:disabled,
+.form-select:disabled,
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+
+    background: #e9edf2;
+
+    color: var(--color-text-secondary);
+
+    cursor: not-allowed;
+
+}
+
+
+.form-control[readonly],
+.form-group input[readonly],
+.form-group textarea[readonly] {
+
+    background: var(--color-surface-hover);
+
+    color: var(--color-text-secondary);
+
+}
+
+
+/*
+==========================================================
+CAMPOS DE SELEÇÃO
+==========================================================
+*/
+
+.form-select,
+.form-group select {
+
+    cursor: pointer;
+
+    padding-right: var(--spacing-lg);
+
+}
+
+
+.form-select:disabled,
+.form-group select:disabled {
+
+    cursor: not-allowed;
+
+}
+
+
+/*
+==========================================================
+CAMPOS DE TEXTO LONGO
+==========================================================
+*/
+
+.form-group textarea,
+textarea.form-control {
+
+    min-height: 90px;
+
+    resize: vertical;
+
+}
+
+
+/*
+==========================================================
+CAMPOS DE COR
+==========================================================
+*/
+
+.form-group input[type="color"] {
+
+    width: 100%;
+
+    height: var(--input-height);
+
+    padding: var(--spacing-xs);
+
+    cursor: pointer;
+
+}
+
+
+/*
+==========================================================
+CAMPOS DE ARQUIVO
+==========================================================
+*/
+
+.form-group input[type="file"] {
+
+    padding: var(--spacing-xs);
+
+    cursor: pointer;
+
+}
+
+
+.form-group input[type="file"]::file-selector-button {
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    margin-right: var(--spacing-sm);
+
+    border: none;
+
+    border-radius: var(--radius-sm);
+
+    background: var(--color-secondary);
+
+    color: var(--color-text-light);
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+}
+
+
+.form-group input[type="file"]:disabled::file-selector-button {
+
+    cursor: not-allowed;
+
+    opacity: 0.55;
+
+}
+
+
+/*
+==========================================================
+CHECKBOX E RADIO BUTTON
+==========================================================
+*/
+
+.form-check {
+
+    display: inline-flex;
+    align-items: center;
+
+    min-height: var(--input-height);
+
+    gap: var(--spacing-sm);
+
+}
+
+
+.form-check input[type="checkbox"],
+.form-check input[type="radio"] {
+
+    width: 16px;
+    height: 16px;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--color-accent);
+
+    cursor: pointer;
+
+}
+
+
+.form-check label {
+
+    font-size: var(--font-size-base);
+
+    color: var(--color-text);
+
+    cursor: pointer;
+
+}
+
+
+/*
+==========================================================
+TEXTOS AUXILIARES
+==========================================================
+*/
+
+.form-help {
+
+    font-size: var(--font-size-xs);
+
+    line-height: 1.4;
+
+    color: var(--color-text-secondary);
+
+}
+
+
+/*
+==========================================================
+VALIDAÇÃO DOS CAMPOS
+==========================================================
+*/
+
+.form-control.is-invalid,
+.form-select.is-invalid,
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid,
+.form-control[aria-invalid="true"],
+.form-select[aria-invalid="true"],
+.form-group [aria-invalid="true"] {
+
+    border-color: var(--color-danger);
+
+}
+
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus,
+.form-group .is-invalid:focus,
+.form-group [aria-invalid="true"]:focus {
+
+    border-color: var(--color-danger);
+
+    box-shadow:
+        0 0 0 3px rgba(220, 38, 38, 0.12);
+
+}
+
+
+.form-error {
+
+    font-size: var(--font-size-xs);
+
+    color: var(--color-danger);
+
+}
+
+
+.form-control.is-valid,
+.form-select.is-valid,
+.form-group input.is-valid,
+.form-group select.is-valid,
+.form-group textarea.is-valid {
+
+    border-color: var(--color-success);
+
+}
+
+
+/*
+==========================================================
+SEÇÕES DOS FORMULÁRIOS
+==========================================================
+*/
+
+.form-section {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-lg);
+
+    padding: var(--spacing-lg);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+
+}
+
+
+.form-section-title {
+
+    padding-bottom: var(--spacing-sm);
+
+    border-bottom:
+        1px solid var(--color-border-light);
+
+    font-size: var(--font-size-md);
+
+    font-weight: 600;
+
+    color: var(--color-text);
+
+}
+
+
+/*
+==========================================================
+AÇÕES DOS FORMULÁRIOS
+==========================================================
+*/
+
+.form-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: var(--spacing-sm);
+
+    padding-top: var(--spacing-lg);
+
+    border-top:
+        1px solid var(--color-border-light);
+
+}
+
+
+/*
+==========================================================
+PADRÃO GERAL DOS BOTÕES
+==========================================================
+*/
+
+.btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: var(--button-height);
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    gap: var(--spacing-sm);
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-secondary);
+
+    color: var(--color-text-light);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        box-shadow var(--transition-fast);
+
+}
+
+
+.btn:not(:disabled):hover {
+
+    background: var(--color-primary-hover);
+
+}
+
+
+.btn .lucide {
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+}
+
+
+.btn:disabled {
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+}
+
+
+/*
+==========================================================
+BOTÃO PRINCIPAL
+NOVO REGISTRO / ADICIONAR
+==========================================================
+*/
+
+.btn-primary {
+
+    background: var(--color-accent);
+
+    color: var(--color-text-light);
+
+}
+
+
+.btn-primary:not(:disabled):hover {
+
+    background: var(--color-accent-hover);
+
+}
+
+
+/*
+==========================================================
+BOTÃO SECUNDÁRIO
+MAPA / FERRAMENTAS
+==========================================================
+*/
+
+.btn-secondary {
+
+    background: var(--color-secondary);
+
+    color: var(--color-text-light);
+
+}
+
+
+.btn-secondary:not(:disabled):hover {
+
+    background: var(--color-primary-hover);
+
+}
+
+
+/*
+==========================================================
+BOTÃO DE SUCESSO
+SALVAR / CONFIRMAR
+==========================================================
+*/
+
+.btn-success {
+
+    background: var(--color-success);
+
+    color: var(--color-text-light);
+
+}
+
+
+.btn-success:not(:disabled):hover {
+
+    background: var(--color-success-hover);
+
+}
+
+
+/*
+==========================================================
+BOTÃO DE ATENÇÃO
+EDITAR
+==========================================================
+*/
+
+.btn-warning {
+
+    background: var(--color-warning);
+
+    color: var(--color-text-light);
+
+}
+
+
+.btn-warning:not(:disabled):hover {
+
+    background: var(--color-warning-hover);
+
+}
+
+
+/*
+==========================================================
+BOTÃO DE EXCLUSÃO
+==========================================================
+*/
+
+.btn-danger {
+
+    background: var(--color-danger);
+
+    color: var(--color-text-light);
+
+}
+
+
+.btn-danger:not(:disabled):hover {
+
+    background: var(--color-danger-hover);
+
+}
+
+
+/*
+==========================================================
+BOTÃO DE INFORMAÇÃO
+CONSULTAR / VISUALIZAR
+==========================================================
+*/
+
+.btn-info {
+
+    background: var(--color-info);
+
+    color: var(--color-text-light);
+
+}
+
+
+.btn-info:not(:disabled):hover {
+
+    background: #0369a1;
+
+}
+
+
+/*
+==========================================================
+BOTÃO NEUTRO
+CANCELAR / FECHAR / LIMPAR
+==========================================================
+*/
+
+.btn-outline {
+
+    border-color: var(--color-border);
+
+    background: var(--color-surface);
+
+    color: var(--color-text-secondary);
+
+}
+
+
+.btn-outline:not(:disabled):hover {
+
+    border-color: #b8c4d1;
+
+    background: var(--color-surface-hover);
+
+    color: var(--color-text);
+
+}
+
+
+/*
+==========================================================
+BOTÕES SOMENTE COM ÍCONES
+==========================================================
+*/
+
+.btn-icon {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--button-height);
+    height: var(--button-height);
+
+    padding: 0;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+    color: var(--color-text-secondary);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast);
+
+}
+
+
+.btn-icon:not(:disabled):hover {
+
+    background: var(--color-surface-hover);
+
+    color: var(--color-accent);
+
+}
+
+
+.btn-icon .lucide {
+
+    width: 18px;
+    height: 18px;
+
+}
+
+
+/*
+==========================================================
+TAMANHOS ALTERNATIVOS DOS BOTÕES
+==========================================================
+*/
+
+.btn-sm {
+
+    min-height: 30px;
+
+    padding:
+        var(--spacing-xs)
+        var(--spacing-sm);
+
+    gap: var(--spacing-xs);
+
+    font-size: var(--font-size-xs);
+
+}
+
+
+.btn-sm .lucide {
+
+    width: 14px;
+    height: 14px;
+
+}
+
+
+.btn-lg {
+
+    min-height: 42px;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-lg);
+
+    font-size: var(--font-size-base);
+
+}
+
+
+.btn-block {
+
+    width: 100%;
+
+}
+
+
+/*
+==========================================================
+GRUPOS DE BOTÕES
+==========================================================
+*/
+
+.btn-group {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: var(--spacing-xs);
+
+}
+
+
+/*
+==========================================================
+BOTÃO EM PROCESSAMENTO
+==========================================================
+*/
+
+.btn.is-loading {
+
+    opacity: 0.75;
+
+    cursor: wait;
+
+    pointer-events: none;
+
+}
+
+
+.btn-spinner {
+
+    display: inline-block;
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    border: 2px solid currentColor;
+
+    border-right-color: transparent;
+
+    border-radius: 50%;
+
+    animation: button-spin 0.7s linear infinite;
+
+}
+
+
+@keyframes button-spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/*
+==========================================================
+BARRA DE FERRAMENTAS
+==========================================================
+*/
+
+.toolbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    gap: var(--spacing-md);
+
+}
+
+
+.toolbar-left,
+.toolbar-right {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: var(--spacing-sm);
+
+    min-width: 0;
+
+}
+
+
+/*
+==========================================================
+CAMPO DE PESQUISA
+==========================================================
+*/
+
+.search-box {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 280px;
+
+    max-width: 100%;
+
+}
+
+
+.search-box > .lucide {
+
+    position: absolute;
+
+    left: var(--spacing-md);
+
+    width: 16px;
+    height: 16px;
+
+    color: var(--color-text-secondary);
+
+    pointer-events: none;
+
+}
+
+
+.search-box input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: var(--input-height);
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md)
+        var(--spacing-sm)
+        36px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    font-size: var(--font-size-sm);
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+
+}
+
+
+.search-box input:focus {
+
+    outline: none;
+
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12);
+
+}
+
+
+/*
+==========================================================
+PAINEL DE FILTROS
+==========================================================
+*/
+
+.filter-panel {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-lg);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+
+}
+
+
+.filter-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+
+    gap: var(--spacing-md);
+
+}
+
+
+.filter-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: var(--spacing-sm);
+
+}
+
+
+/*
+==========================================================
+GRUPO DE CAMPO COM BOTÃO
+==========================================================
+*/
+
+.input-group {
+
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+
+    min-width: 0;
+
+    gap: var(--spacing-xs);
+
+}
+
+
+.input-group > .form-control,
+.input-group > .form-select {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.input-group > .btn,
+.input-group > .btn-icon {
+
+    flex-shrink: 0;
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - NOTEBOOKS E TABLETS
+==========================================================
+*/
+
+@media (max-width: 1024px) {
+
+    .form-grid-4 {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - TELAS REDUZIDAS
+==========================================================
+*/
+
+@media (max-width: 768px) {
+
+    .form-grid-3,
+    .form-grid-4 {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .toolbar {
+
+        align-items: stretch;
+
+    }
+
+
+    .toolbar-left,
+    .toolbar-right {
+
+        width: 100%;
+
+    }
+
+
+    .search-box {
+
+        flex: 1;
+
+        width: 100%;
+
+    }
+
+
+    .filter-panel,
+    .form-section {
+
+        padding: var(--spacing-md);
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - CELULARES
+==========================================================
+*/
+
+@media (max-width: 480px) {
+
+    .form-grid,
+    .form-grid-3,
+    .form-grid-4,
+    .filter-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+
+    .form-actions > .btn,
+    .filter-actions > .btn {
+
+        flex: 1;
+
+    }
+
+
+    .toolbar-left,
+    .toolbar-right {
+
+        flex-wrap: wrap;
+
+    }
+
+}

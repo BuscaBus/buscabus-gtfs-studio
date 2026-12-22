@@ -1,0 +1,1059 @@
+
+/*
+==========================================================
+BUSCABUS GTFS STUDIO
+LAYOUT PRINCIPAL DO SISTEMA
+==========================================================
+*/
+
+
+/*
+==========================================================
+ESTRUTURA GERAL DA APLICAÇÃO
+==========================================================
+*/
+
+body {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+}
+
+
+/*
+==========================================================
+CABEÇALHO PRINCIPAL
+==========================================================
+*/
+
+.app-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    height: var(--header-height);
+
+    padding: 0 var(--spacing-lg);
+
+    gap: var(--spacing-md);
+
+    background: var(--color-primary);
+
+    color: var(--color-text-light);
+
+    position: relative;
+
+    z-index: var(--z-header);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+
+/*
+==========================================================
+LADO ESQUERDO DO CABEÇALHO
+==========================================================
+*/
+
+.header-left {
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--spacing-lg);
+
+    min-width: 0;
+
+}
+
+
+/*
+==========================================================
+IDENTIDADE DO SISTEMA
+==========================================================
+*/
+
+.app-brand {
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--spacing-md);
+
+    min-width: 0;
+
+}
+
+
+.app-brand > .lucide {
+
+    width: 32px;
+    height: 32px;
+
+    color: var(--color-text-light);
+
+}
+
+
+.brand-text {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 2px;
+
+}
+
+
+.brand-text h1 {
+
+    font-size: var(--font-size-lg);
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    color: var(--color-text-light);
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+
+
+.brand-text span {
+
+    font-size: var(--font-size-xs);
+
+    color: #b7c8dc;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+
+
+/*
+==========================================================
+LADO DIREITO DO CABEÇALHO
+==========================================================
+*/
+
+.header-right {
+
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: var(--spacing-lg);
+
+}
+
+
+/*
+==========================================================
+STATUS DA CONEXÃO
+==========================================================
+*/
+
+.connection-status {
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--spacing-sm);
+
+    font-size: var(--font-size-sm);
+
+    color: #dce3eb;
+
+    white-space: nowrap;
+
+}
+
+
+.status-indicator {
+
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--color-danger);
+
+}
+
+
+.connection-status.connected
+.status-indicator {
+
+    background: var(--color-success);
+
+}
+
+
+.connection-status.connecting
+.status-indicator {
+
+    background: var(--color-warning);
+
+}
+
+
+.connection-status.disconnected
+.status-indicator {
+
+    background: var(--color-danger);
+
+}
+
+
+/*
+==========================================================
+BOTÕES DO CABEÇALHO
+==========================================================
+*/
+
+.app-header .btn-icon {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-md);
+
+    background: transparent;
+
+    color: var(--color-text-light);
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+
+}
+
+
+.app-header .btn-icon:not(:disabled):hover {
+
+    background: var(--color-primary-hover);
+
+}
+
+
+.app-header .btn-icon .lucide {
+
+    width: 21px;
+    height: 21px;
+
+}
+
+
+/*
+==========================================================
+BOTÃO DE AUTENTICAÇÃO
+==========================================================
+*/
+
+.btn-login {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--spacing-sm);
+
+    height: var(--button-height);
+
+    padding: 0 var(--spacing-md);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: var(--radius-md);
+
+    background: transparent;
+
+    color: var(--color-text-light);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: 500;
+
+    transition: background var(--transition-fast);
+
+}
+
+
+.btn-login:not(:disabled):hover {
+
+    background: var(--color-primary-hover);
+
+}
+
+
+/*
+==========================================================
+LAYOUT CENTRAL
+==========================================================
+*/
+
+.app-layout {
+
+    display: flex;
+
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+}
+
+
+/*
+==========================================================
+ÁREA PRINCIPAL DE TRABALHO
+==========================================================
+*/
+
+.main-content {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: var(--spacing-lg);
+
+    background: var(--color-background);
+
+    overflow: auto;
+
+}
+
+
+/*
+==========================================================
+CABEÇALHO INTERNO DAS PÁGINAS
+==========================================================
+*/
+
+.page-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: var(--spacing-md);
+
+    margin-bottom: var(--spacing-lg);
+
+}
+
+
+.page-heading {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-xs);
+
+    min-width: 0;
+
+}
+
+
+.page-heading h2 {
+
+    font-size: var(--font-size-xl);
+
+    font-weight: 600;
+
+    color: var(--color-text);
+
+}
+
+
+.page-heading p {
+
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text-secondary);
+
+}
+
+
+/*
+==========================================================
+CONTEÚDO DINÂMICO DAS PÁGINAS
+==========================================================
+*/
+
+.page-content {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 0 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    gap: var(--spacing-lg);
+
+}
+
+
+/*
+==========================================================
+DASHBOARD
+==========================================================
+*/
+
+.dashboard {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+
+    gap: var(--spacing-lg);
+
+}
+
+
+/*
+==========================================================
+INDICADORES DO DASHBOARD
+==========================================================
+*/
+
+.dashboard-cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: var(--spacing-md);
+
+}
+
+
+/*
+==========================================================
+CARTÕES DOS INDICADORES
+==========================================================
+*/
+
+.dashboard-card {
+
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 80px;
+
+    padding: var(--spacing-md);
+
+    gap: var(--spacing-md);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+
+}
+
+
+.dashboard-card:hover {
+
+    border-color: #b8c4d1;
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+/*
+==========================================================
+ÍCONES DOS INDICADORES
+==========================================================
+*/
+
+.card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: var(--radius-lg);
+
+    background: #e8f0fe;
+
+    color: var(--color-accent);
+
+}
+
+
+.card-icon .lucide {
+
+    width: 21px;
+    height: 21px;
+
+}
+
+
+/*
+==========================================================
+CONTEÚDO DOS INDICADORES
+==========================================================
+*/
+
+.card-content {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--spacing-xs);
+
+}
+
+
+.card-content span {
+
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text-secondary);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.card-content strong {
+
+    font-size: var(--font-size-xl);
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    color: var(--color-text);
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/*
+==========================================================
+PADRÃO DOS PAINÉIS
+==========================================================
+*/
+
+.map-panel,
+.system-info {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+}
+
+
+/*
+==========================================================
+CABEÇALHO DOS PAINÉIS
+==========================================================
+*/
+
+.panel-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    min-height: 44px;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-lg);
+
+    gap: var(--spacing-md);
+
+    border-bottom:
+        1px solid var(--color-border-light);
+
+}
+
+
+.panel-header h3 {
+
+    font-size: var(--font-size-base);
+
+    font-weight: 600;
+
+    color: var(--color-text);
+
+}
+
+
+.panel-header .btn-icon {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-sm);
+
+    background: var(--color-surface);
+
+    color: var(--color-text-secondary);
+
+}
+
+
+.panel-header .btn-icon:not(:disabled):hover {
+
+    background: var(--color-surface-hover);
+
+    color: var(--color-accent);
+
+}
+
+
+/*
+==========================================================
+ÁREA RESERVADA AO MAPA
+==========================================================
+*/
+
+.map-panel {
+
+    flex: 1;
+
+    min-height: 320px;
+
+}
+
+
+.main-map {
+
+    flex: 1;
+
+    width: 100%;
+
+    min-height: 275px;
+
+    background: #e2e8f0;
+
+}
+
+
+/*
+==========================================================
+INFORMAÇÕES DO SISTEMA
+==========================================================
+*/
+
+.system-info {
+
+    flex-shrink: 0;
+
+}
+
+
+.system-info-content {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    padding:
+        var(--spacing-md)
+        var(--spacing-lg);
+
+    column-gap: var(--spacing-xxl);
+    row-gap: var(--spacing-sm);
+
+}
+
+
+.system-info-content p {
+
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text-secondary);
+
+}
+
+
+.system-info-content strong {
+
+    color: var(--color-text);
+
+}
+
+
+/*
+==========================================================
+RODAPÉ PRINCIPAL
+==========================================================
+*/
+
+.app-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    height: var(--footer-height);
+
+    padding: 0 var(--spacing-lg);
+
+    gap: var(--spacing-sm);
+
+    background: var(--color-primary);
+
+    color: #b7c8dc;
+
+    font-size: var(--font-size-xs);
+
+}
+
+
+/*
+==========================================================
+CONTAINER DE NOTIFICAÇÕES
+==========================================================
+*/
+
+.notification-container {
+
+    position: fixed;
+
+    top: calc(
+        var(--header-height) + var(--spacing-md)
+    );
+
+    right: var(--spacing-lg);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-sm);
+
+    width: min(360px, calc(100% - 32px));
+
+    z-index: var(--z-notification);
+
+    pointer-events: none;
+
+}
+
+
+.notification-container > * {
+
+    pointer-events: auto;
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - MONITORES MENORES
+==========================================================
+*/
+
+@media (max-width: 1500px) {
+
+    .dashboard-cards {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - NOTEBOOKS E TABLETS
+==========================================================
+*/
+
+@media (max-width: 1024px) {
+
+    .main-content {
+
+        padding: var(--spacing-md);
+
+    }
+
+
+    .dashboard-cards {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+
+    .dashboard-card {
+
+        gap: var(--spacing-sm);
+
+        padding: var(--spacing-sm);
+
+    }
+
+
+    .header-right {
+
+        gap: var(--spacing-md);
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - TELAS REDUZIDAS
+==========================================================
+*/
+
+@media (max-width: 768px) {
+
+    .app-header {
+
+        padding: 0 var(--spacing-sm);
+
+    }
+
+
+    .header-left {
+
+        gap: var(--spacing-sm);
+
+    }
+
+
+    .app-brand {
+
+        gap: var(--spacing-sm);
+
+    }
+
+
+    .brand-text h1 {
+
+        font-size: var(--font-size-base);
+
+    }
+
+
+    .brand-text span {
+
+        display: none;
+
+    }
+
+
+    .app-brand > .lucide {
+
+        width: 24px;
+        height: 24px;
+
+    }
+
+
+    .dashboard-cards {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .connection-status #connectionText {
+
+        display: none;
+
+    }
+
+
+    .system-info-content {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    .page-heading h2 {
+
+        font-size: var(--font-size-lg);
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - CELULARES
+==========================================================
+*/
+
+@media (max-width: 480px) {
+
+    .app-brand > .lucide {
+
+        display: none;
+
+    }
+
+
+    .btn-login {
+
+        width: 36px;
+
+        padding: 0;
+
+    }
+
+
+    .btn-login span {
+
+        display: none;
+
+    }
+
+
+    .header-right {
+
+        gap: var(--spacing-sm);
+
+    }
+
+
+    .dashboard-cards {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+
+    .dashboard-card {
+
+        min-height: 65px;
+
+    }
+
+
+    .app-footer {
+
+        padding: 0 var(--spacing-sm);
+
+    }
+
+}

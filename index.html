@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="BuscaBus GTFS Studio - Editor e gerenciador de dados de transporte público no padrão GTFS."
+    >
+
+    <title>BuscaBus GTFS Studio</title>
+
+
+    <!-- ==================================================
+         BIBLIOTECAS EXTERNAS
+    =================================================== -->
+
+    <!-- Leaflet -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+
+    <!-- ==================================================
+         ESTILOS DO SISTEMA
+    =================================================== -->
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="stylesheet" href="./css/layout.css">
+
+    <link rel="stylesheet" href="./css/sidebar.css">
+
+    <link rel="stylesheet" href="./css/forms.css">
+
+    <link rel="stylesheet" href="./css/tables.css">
+
+    <link rel="stylesheet" href="./css/modal.css">
+
+    <link rel="stylesheet" href="./css/map.css">
+
+</head>
+
+
+<body>
+
+    <!-- ==================================================
+         CABEÇALHO PRINCIPAL
+    =================================================== -->
+
+    <header id="appHeader" class="app-header">
+
+        <div class="header-left">
+
+            <button
+                type="button"
+                id="btnToggleSidebar"
+                class="btn-icon"
+                title="Alternar menu lateral"
+                aria-label="Alternar menu lateral"
+                aria-controls="sidebar"
+                aria-expanded="true"
+            >
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="app-brand">
+
+                <i data-lucide="bus-front"></i>
+
+                <div class="brand-text">
+
+                    <h1>BuscaBus GTFS Studio</h1>
+
+                    <span>
+                        Editor de transporte público
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <div
+                id="connectionStatus"
+                class="connection-status"
+                role="status"
+            >
+
+                <span class="status-indicator"></span>
+
+                <span id="connectionText">
+                    Desconectado
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="btnLogin"
+                class="btn-login"
+                disabled
+            >
+
+                <i data-lucide="user-circle"></i>
+
+                <span>Entrar</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================================================
+         ESTRUTURA PRINCIPAL
+    =================================================== -->
+
+    <div id="appLayout" class="app-layout">
+
+
+        <!-- ==============================================
+             MENU LATERAL
+        =============================================== -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <nav
+                id="sidebarNav"
+                class="sidebar-nav"
+                aria-label="Menu principal"
+            >
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        PRINCIPAL
+                    </span>
+
+                    <button
+                        type="button"
+                        class="nav-item active"
+                        data-page="dashboard"
+                        aria-current="page"
+                    >
+
+                        <i data-lucide="layout-dashboard"></i>
+
+                        <span>Visão geral</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- CADASTROS GTFS -->
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        CADASTROS GTFS
+                    </span>
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="agency"
+                    >
+
+                        <i data-lucide="building-2"></i>
+
+                        <span>Agências</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="routes"
+                    >
+
+                        <i data-lucide="bus-front"></i>
+
+                        <span>Linhas</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="stops"
+                    >
+
+                        <i data-lucide="map-pin"></i>
+
+                        <span>Paradas</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="shapes"
+                    >
+
+                        <i data-lucide="route"></i>
+
+                        <span>Traçados</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- OPERAÇÃO -->
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        OPERAÇÃO
+                    </span>
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="trips"
+                    >
+
+                        <i data-lucide="arrow-left-right"></i>
+
+                        <span>Viagens</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="calendar"
+                    >
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <span>Calendários</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="stop_times"
+                    >
+
+                        <i data-lucide="clock"></i>
+
+                        <span>Horários</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="fares"
+                    >
+
+                        <i data-lucide="ticket"></i>
+
+                        <span>Tarifas</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- GERENCIAMENTO GTFS -->
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        GERENCIAMENTO
+                    </span>
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="import"
+                    >
+
+                        <i data-lucide="file-up"></i>
+
+                        <span>Importar GTFS</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="export"
+                    >
+
+                        <i data-lucide="file-down"></i>
+
+                        <span>Exportar GTFS</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="validation"
+                    >
+
+                        <i data-lucide="shield-check"></i>
+
+                        <span>Validação GTFS</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- SISTEMA -->
+
+                <div class="nav-group">
+
+                    <span class="nav-group-title">
+                        SISTEMA
+                    </span>
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-page="settings"
+                    >
+
+                        <i data-lucide="settings"></i>
+
+                        <span>Configurações</span>
+
+                    </button>
+
+                </div>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- ==============================================
+             ÁREA DE TRABALHO
+        =============================================== -->
+
+        <main id="mainContent" class="main-content">
+
+
+            <!-- CABEÇALHO DA PÁGINA -->
+
+            <div class="page-header">
+
+                <div class="page-heading">
+
+                    <h2 id="pageTitle">
+                        Visão geral
+                    </h2>
+
+                    <p id="pageDescription">
+                        Gerenciamento da base de dados GTFS.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTEÚDO DINÂMICO -->
+
+            <div id="pageContent" class="page-content">
+
+
+                <!-- DASHBOARD -->
+
+                <section
+                    id="dashboard"
+                    class="dashboard"
+                    aria-label="Visão geral"
+                >
+
+
+                    <!-- INDICADORES -->
+
+                    <div class="dashboard-cards">
+
+
+                        <!-- AGÊNCIAS -->
+
+                        <article class="dashboard-card">
+
+                            <div class="card-icon">
+
+                                <i data-lucide="building-2"></i>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <span>Agências</span>
+
+                                <strong id="totalAgencies">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- LINHAS -->
+
+                        <article class="dashboard-card">
+
+                            <div class="card-icon">
+
+                                <i data-lucide="bus-front"></i>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <span>Linhas</span>
+
+                                <strong id="totalRoutes">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- PARADAS -->
+
+                        <article class="dashboard-card">
+
+                            <div class="card-icon">
+
+                                <i data-lucide="map-pin"></i>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <span>Paradas</span>
+
+                                <strong id="totalStops">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- TRAÇADOS -->
+
+                        <article class="dashboard-card">
+
+                            <div class="card-icon">
+
+                                <i data-lucide="route"></i>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <span>Traçados</span>
+
+                                <strong id="totalShapes">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- VIAGENS -->
+
+                        <article class="dashboard-card">
+
+                            <div class="card-icon">
+
+                                <i data-lucide="arrow-left-right"></i>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <span>Viagens</span>
+
+                                <strong id="totalTrips">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- CALENDÁRIOS -->
+
+                        <article class="dashboard-card">
+
+                            <div class="card-icon">
+
+                                <i data-lucide="calendar-days"></i>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <span>Calendários</span>
+
+                                <strong id="totalCalendars">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- MAPA PRINCIPAL -->
+
+                    <section class="map-panel">
+
+                        <div class="panel-header">
+
+                            <h3>
+                                Mapa da rede de transporte
+                            </h3>
+
+                            <button
+                                type="button"
+                                id="btnExpandMap"
+                                class="btn-icon"
+                                title="Expandir mapa"
+                                aria-label="Expandir mapa"
+                                disabled
+                            >
+
+                                <i data-lucide="maximize"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="mainMap"
+                            class="main-map"
+                            aria-label="Mapa da rede de transporte"
+                        ></div>
+
+                    </section>
+
+
+                    <!-- INFORMAÇÕES DO SISTEMA -->
+
+                    <section class="system-info">
+
+                        <div class="panel-header">
+
+                            <h3>
+                                Informações do sistema
+                            </h3>
+
+                        </div>
+
+
+                        <div class="system-info-content">
+
+                            <p>
+
+                                <strong>Banco de dados:</strong>
+
+                                <span id="databaseStatus">
+                                    Não conectado
+                                </span>
+
+                            </p>
+
+                            <p>
+
+                                <strong>Última atualização:</strong>
+
+                                <span id="lastUpdate">
+                                    —
+                                </span>
+
+                            </p>
+
+                            <p>
+
+                                <strong>Versão:</strong>
+
+                                <span id="appVersion">
+                                    0.1.0
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==================================================
+         RODAPÉ
+    =================================================== -->
+
+    <footer id="appFooter" class="app-footer">
+
+        <span>
+            BuscaBus GTFS Studio
+        </span>
+
+        <span>
+            Versão 0.1.0
+        </span>
+
+    </footer>
+
+
+    <!-- ==================================================
+         CONTAINER DE NOTIFICAÇÕES
+    =================================================== -->
+
+    <div
+        id="notificationContainer"
+        class="notification-container"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- ==================================================
+         BIBLIOTECAS JAVASCRIPT
+    =================================================== -->
+
+    <!-- Leaflet -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer
+    ></script>
+
+
+    <!-- Lucide Icons -->
+
+    <script
+        src="https://unpkg.com/lucide@0.456.0/dist/umd/lucide.min.js"
+        defer
+    ></script>
+
+
+    <!-- ==================================================
+         JAVASCRIPT DO SISTEMA
+    =================================================== -->
+
+    <script src="./js/config.js" defer></script>
+
+    <script src="./js/utils.js" defer></script>
+
+    <script src="./js/auth.js" defer></script>
+
+    <script src="./js/api.js" defer></script>
+
+    <script src="./js/sidebar.js" defer></script>
+
+    <script src="./js/map.js" defer></script>
+
+    <script src="./js/app.js" defer></script>
+
+</body>
+
+</html>

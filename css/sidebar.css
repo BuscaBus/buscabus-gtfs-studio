@@ -1,0 +1,563 @@
+
+/*
+==========================================================
+BUSCABUS GTFS STUDIO
+MENU LATERAL DE NAVEGAÇÃO
+==========================================================
+*/
+
+
+/*
+==========================================================
+ESTRUTURA DO MENU LATERAL
+==========================================================
+*/
+
+.sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    width: var(--sidebar-width);
+
+    min-width: 0;
+    min-height: 0;
+
+    background: var(--color-secondary);
+
+    color: var(--color-text-light);
+
+    overflow: hidden;
+
+    position: relative;
+
+    z-index: var(--z-sidebar);
+
+    transition: width var(--transition-normal);
+
+}
+
+
+/*
+==========================================================
+NAVEGAÇÃO PRINCIPAL
+==========================================================
+*/
+
+.sidebar-nav {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding:
+        var(--spacing-md)
+        var(--spacing-sm);
+
+    gap: var(--spacing-lg);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #496781
+        transparent;
+
+}
+
+
+/*
+==========================================================
+GRUPOS DE NAVEGAÇÃO
+==========================================================
+*/
+
+.nav-group {
+
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    gap: var(--spacing-xs);
+
+    min-width: 0;
+
+}
+
+
+/*
+==========================================================
+TÍTULOS DOS GRUPOS
+==========================================================
+*/
+
+.nav-group-title {
+
+    display: block;
+
+    padding:
+        var(--spacing-xs)
+        var(--spacing-md);
+
+    font-size: var(--font-size-xs);
+
+    font-weight: 600;
+
+    letter-spacing: 0.6px;
+
+    color: #a4b8cc;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+/*
+==========================================================
+ITENS DO MENU
+==========================================================
+*/
+
+.nav-item {
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 38px;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    gap: var(--spacing-md);
+
+    border: none;
+
+    border-left: 3px solid transparent;
+
+    border-radius: var(--radius-md);
+
+    background: transparent;
+
+    color: #dce3eb;
+
+    font-size: var(--font-size-base);
+
+    font-weight: 400;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+
+}
+
+
+/*
+==========================================================
+ÍCONES DOS ITENS
+==========================================================
+*/
+
+.nav-item .lucide {
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: #b7c8dc;
+
+    stroke-width: 1.8;
+
+    transition: color var(--transition-fast);
+
+}
+
+
+/*
+==========================================================
+TEXTOS DOS ITENS
+==========================================================
+*/
+
+.nav-item span {
+
+    display: block;
+
+    flex: 1;
+
+    min-width: 0;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+/*
+==========================================================
+EFEITO AO PASSAR O MOUSE
+==========================================================
+*/
+
+.nav-item:not(:disabled):hover {
+
+    background: var(--color-primary-hover);
+
+    color: var(--color-text-light);
+
+}
+
+
+.nav-item:not(:disabled):hover .lucide {
+
+    color: var(--color-text-light);
+
+}
+
+
+/*
+==========================================================
+ITEM SELECIONADO
+==========================================================
+*/
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
+
+    background: var(--color-primary-hover);
+
+    color: var(--color-text-light);
+
+    border-left-color: #60a5fa;
+
+    font-weight: 600;
+
+}
+
+
+.nav-item.active .lucide,
+.nav-item[aria-current="page"] .lucide {
+
+    color: var(--color-text-light);
+
+}
+
+
+/*
+==========================================================
+FOCO POR NAVEGAÇÃO DE TECLADO
+==========================================================
+*/
+
+.nav-item:focus-visible {
+
+    outline: 2px solid #93c5fd;
+
+    outline-offset: -2px;
+
+}
+
+
+/*
+==========================================================
+ITENS DESABILITADOS
+==========================================================
+*/
+
+.nav-item:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+}
+
+
+/*
+==========================================================
+MENU LATERAL RECOLHIDO
+==========================================================
+*/
+
+.sidebar.collapsed {
+
+    width: var(--sidebar-collapsed-width);
+
+}
+
+
+/*
+==========================================================
+NAVEGAÇÃO DO MENU RECOLHIDO
+==========================================================
+*/
+
+.sidebar.collapsed .sidebar-nav {
+
+    padding:
+        var(--spacing-md)
+        var(--spacing-sm);
+
+    gap: var(--spacing-md);
+
+}
+
+
+/*
+==========================================================
+TÍTULOS DO MENU RECOLHIDO
+==========================================================
+*/
+
+.sidebar.collapsed .nav-group-title {
+
+    display: none;
+
+}
+
+
+/*
+==========================================================
+GRUPOS DO MENU RECOLHIDO
+==========================================================
+*/
+
+.sidebar.collapsed .nav-group {
+
+    padding-bottom: var(--spacing-sm);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.10);
+
+}
+
+
+.sidebar.collapsed .nav-group:last-child {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+}
+
+
+/*
+==========================================================
+ITENS DO MENU RECOLHIDO
+==========================================================
+*/
+
+.sidebar.collapsed .nav-item {
+
+    justify-content: center;
+
+    min-height: 40px;
+
+    padding: var(--spacing-sm);
+
+    gap: 0;
+
+    border-left: none;
+
+}
+
+
+/*
+==========================================================
+OCULTAR VISUALMENTE OS TEXTOS
+PRESERVANDO A ACESSIBILIDADE
+==========================================================
+*/
+
+.sidebar.collapsed .nav-item span {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+}
+
+
+/*
+==========================================================
+ÍCONES DO MENU RECOLHIDO
+==========================================================
+*/
+
+.sidebar.collapsed .nav-item .lucide {
+
+    width: 21px;
+    height: 21px;
+
+}
+
+
+/*
+==========================================================
+ITEM ATIVO NO MENU RECOLHIDO
+==========================================================
+*/
+
+.sidebar.collapsed .nav-item.active,
+.sidebar.collapsed .nav-item[aria-current="page"] {
+
+    box-shadow: inset 3px 0 0 #60a5fa;
+
+}
+
+
+/*
+==========================================================
+BARRA DE ROLAGEM DO MENU
+==========================================================
+*/
+
+.sidebar-nav::-webkit-scrollbar {
+
+    width: 5px;
+
+}
+
+
+.sidebar-nav::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+
+    background: #496781;
+
+    border-radius: var(--radius-sm);
+
+}
+
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+
+    background: #647f99;
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - NOTEBOOKS E TABLETS
+==========================================================
+*/
+
+@media (max-width: 1024px) {
+
+    .sidebar:not(.collapsed) {
+
+        width: 200px;
+
+    }
+
+
+    .nav-item {
+
+        font-size: 13px;
+
+        gap: var(--spacing-sm);
+
+    }
+
+}
+
+
+/*
+==========================================================
+RESPONSIVIDADE - TELAS REDUZIDAS
+==========================================================
+*/
+
+@media (max-width: 768px) {
+
+    .sidebar {
+
+        position: fixed;
+
+        top: var(--header-height);
+
+        bottom: var(--footer-height);
+
+        left: 0;
+
+        width: var(--sidebar-width);
+
+        box-shadow: var(--shadow-lg);
+
+        transition:
+            transform var(--transition-normal),
+            visibility var(--transition-normal);
+
+    }
+
+
+    .sidebar:not(.collapsed) {
+
+        width: var(--sidebar-width);
+
+    }
+
+
+    .sidebar.collapsed {
+
+        width: var(--sidebar-width);
+
+        transform: translateX(-100%);
+
+        visibility: hidden;
+
+    }
+
+
+    .nav-item {
+
+        font-size: var(--font-size-base);
+
+    }
+
+}
